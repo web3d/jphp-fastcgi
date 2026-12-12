@@ -1,0 +1,17 @@
+# 编译产物：宿主
+target/
+
+# 引擎产物与工作目录（./scripts/build-engine.sh 生成，7 MB 量级，不入库）
+engine/
+
+# 差分脚本的运行产物（逐帧对照与 diff，只在验收时生成）。
+# 按模式忽略，不逐个目录名列举：脚本的输出目录可由 OUT= 指到任意名字（frames-newrepo 等），
+# 列举式会把当轮临时目录漏进版本库。
+test/frames*/
+test/http-frames*/
+test/*-frames/
+test/*.out
+
+# node 依赖（本仓库的 .cjs 只用标准库，正常用不到）
+node_modules/
+package-lock.json
